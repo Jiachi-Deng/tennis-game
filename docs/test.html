@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面</title>
+</head>
+<body style="background: black; color: white; padding: 20px; font-size: 24px;">
+    <h1>测试页面</h1>
+    <p>如果这个能显示，说明手机和电脑网络是通的。</p>
+    <p>时间：<span id="time"></span></p>
+    <script>
+        document.getElementById('time').innerText = new Date().toLocaleTimeString();
+    </script>
+</body>
+</html>

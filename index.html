@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网球发球：七大核心秘籍</title>
+    <style>
+        :root {
+            --bg-color: #000;
+            --text-color: #fff;
+            --accent-color: #007aff;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Loading Screen */
+        #global-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s;
+        }
+
+        /* Circular Progress */
+        .progress-ring {
+            width: 80px;
+            height: 80px;
+        }
+        
+        .progress-ring__circle {
+            stroke: var(--accent-color);
+            stroke-width: 4;
+            fill: transparent;
+            r: 36;
+            cx: 40;
+            cy: 40;
+            stroke-dasharray: 226.19; /* 2 * PI * 36 */
+            stroke-dashoffset: 226.19;
+            transition: stroke-dashoffset 0.3s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        .loader-text {
+            margin-top: 20px;
+            color: #888;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Content Overlay */
+        #content-container {
+            position: relative;
+            z-index: 1;
+            padding-bottom: 10vh;
+            opacity: 0; /* Hidden initially */
+            transition: opacity 0.5s ease-in;
+        }
+
+        .tip-section {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto 5rem auto;
+            background: rgba(20, 20, 20, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .main-header {
+            text-align: center;
+            margin-bottom: 10vh;
+            padding: 4rem 2rem;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%);
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #fff 0%, #a5a5a5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-top: 0;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            color: #fff;
+            margin-bottom: 1.5rem;
+        }
+
+        blockquote {
+            border-left: 3px solid var(--accent-color);
+            margin: 1.5rem 0;
+            padding-left: 1.2rem;
+            color: #ccc;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        details {
+            margin-top: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.2rem;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        details:active {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        summary {
+            font-weight: 600;
+            color: var(--accent-color);
+            list-style: none;
+        }
+        
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* Video Containers */
+        .sequence-trigger {
+            height: 250vh; /* Adjust scrolling length */
+            position: relative;
+        }
+        
+        .sticky-wrapper {
+            position: sticky; 
+            top: 0; 
+            height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 2rem;
+        }
+        
+        .canvas-container {
+            width: 100%; 
+            max-width: 600px; /* Optimal for mobile/desktop balance */
+            aspect-ratio: 9/16; 
+            max-height: 80vh; 
+            background: #111; 
+            border-radius: 24px; 
+            overflow: hidden; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            position: relative;
+        }
+        
+        /* Local Loading Spinner for lazy videos */
+        .local-loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #444;
+            font-size: 12px;
+            display: none; /* Show when loading */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="global-loader">
+        <svg class="progress-ring">
+            <circle class="progress-ring__circle" stroke="white" stroke-width="4" fill="transparent" r="36" cx="40" cy="40"/>
+        </svg>
+        <div class="loader-text" id="loader-text">准备发球...</div>
+    </div>
+
+    <div id="content-container">
+        <header class="main-header"><h1>网球发球：七大核心秘籍与进阶修正 (7 Best Serve Tips)</h1></header>
+<section class="tip-section"><h2>01. 握拍与扳机指 (The Grip & Trigger Finger)</h2>
+<h3>🎾 核心指令：张开食指 (Spread the Index Finger)</h3>
+<blockquote><strong>关键帧捕获</strong>：[01:27]</blockquote>
+<blockquote>*画面描述：Jeff 展示大陆式握拍，食指与其他手指明显分开，形成类似扣动扳机的形状 ("Trigger Finger")。*</blockquote>
+<blockquote>💡 <strong>像...一样</strong>：像扣动扳机一样将食指分开。</blockquote>
+<p><strong>立即练习</strong>：<strong>扳机指握拍</strong> - 在大陆式握拍基础上，主动将食指向上移并分开，感受手腕的放松。</p>
+<details><summary>🔍 **点击查看：原理与常见错误**</summary>
+<p>#### 为什么这样做？</p>
+<p>张开食指（"Trigger Finger"）能显著放松手腕 [pTKMlIknblM @ 02:17]。只有手腕放松，才能在发球启动时让拍头自然下垂，并在击球瞬间通过“甩鞭”效应（Pronation）释放力量。如果你握得太紧或像握拳头一样（Block Grip），手腕会被锁死，导致无法产生拍头速度。</p>
+<p>#### 🚫 常见错误 (The Trap)</p>
+<ul>
+<li>  <strong>拳头式握拍 (Block Grip)</strong>：所有手指挤在一起，像握拳头一样死死抓住球拍 [pTKMlIknblM @ 01:51]。这会导致手腕僵硬，甚至前臂肌肉紧张。</li>
+<li>  <strong>正手握拍</strong>：使用东方式或半西方式握拍发球，这将物理上锁死内旋（Pronation）的通道 [pTKMlIknblM @ 02:37]。</li>
+</ul>
+</details>
+</section>
+<!-- Scrolly Video Section 1 -->
+<div class="sequence-trigger" id="sequence-1" style="height: 300vh; position: relative;">
+    <div class="sticky-wrapper" style="position: sticky; top: 0; height: 100vh; display: flex; justify-content: center; align-items: center; padding: 2rem;">
+        <div class="canvas-container" style="width: 100%; max-width: 600px; aspect-ratio: 9/16; max-height: 80vh; background: #000; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <video id="vid-1" src="kling_01.mp4" playsinline muted preload="auto" style="width: 100%; height: 100%; object-fit: cover;"></video>
+        </div>
+    </div>
+</div>
+
+
+
+</div>
+
+<section class="tip-section"><h2>02. 挥拍轨迹 (The "Dirty Diaper" Swing)</h2>
+<h3>🎾 核心指令：同侧收拍 (Finish on the Same Side)</h3>
+<blockquote><strong>关键帧捕获</strong>：[04:25]</blockquote>
+<blockquote>*画面描述：Jeff 完成挥拍后，球拍没有去身体左侧（右手持拍），而是夸张地停在身体右侧后方，类似拿着脏尿布不想碰到身体的样子。*</blockquote>
+<blockquote>💡 <strong>像...一样</strong>：像手里提着一个发臭的脏尿布 ("Dirty Diaper")，必须把它拎得离身体远远的，停在持拍手这一侧。</blockquote>
+<p><strong>立即练习</strong>：<strong>脏尿布收拍</strong> - 练习向上挥拍并强制在持拍手同侧（右侧）结束动作，不要让球拍越过身体中线。</p>
+<details><summary>🔍 **点击查看：原理与常见错误**</summary>
+<p>#### 为什么这样做？</p>
+<p>这一动作强制建立“向上及向外”的圆形挥拍路径（Circular Swing Path）[pTKMlIknblM @ 03:31]。这是产生强力上旋（Topspin）和侧旋（Kick）的物理基础。传统的“向前挥拍”只会导致切削或平击，无法产生跳发球所需的旋转。</p>
+<p>#### 🚫 常见错误 (The Trap)</p>
+<ul>
+<li>  <strong>过早向左挥 (Swinging Across)</strong>：击球后立即将球拍挥向身体左侧（右手球员），这是典型的切削发球路径，会导致球侧旋过多而缺乏向上的跳跃力 [pTKMlIknblM @ 02:46]。</li>
+</ul>
+</details>
+</section>
+<!-- Scrolly Video Section 2 -->
+<div class="sequence-trigger" id="sequence-2" style="height: 300vh; position: relative;">
+    <div class="sticky-wrapper" style="position: sticky; top: 0; height: 100vh; display: flex; justify-content: center; align-items: center; padding: 2rem;">
+        <div class="canvas-container" style="width: 100%; max-width: 600px; aspect-ratio: 9/16; max-height: 80vh; background: #000; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <video id="vid-2" src="kling_02.mp4" playsinline muted preload="auto" style="width: 100%; height: 100%; object-fit: cover;"></video>
+        </div>
+    </div>
+</div>
+
+<section class="tip-section"><h2>03. 站位设定 (The Stance Setup)</h2>
+<h3>🎾 核心指令：限制后脚位移 (Limit Back Foot Rotation)</h3>
+<blockquote><strong>关键帧捕获</strong>：[06:32]</blockquote>
+<blockquote>*画面描述：展示站位时，后脚跟保持在前脚跟的后方连线上，而不是绕到前脚的侧面（Pinpoint stance过度侧移）。*</blockquote>
+<p><strong>立即练习</strong>：<strong>平行站位修正</strong> - 检查后脚是否过度绕到前脚外侧，将其拉回，保持双脚连线更指向发球目标方向。</p>
+<details><summary>🔍 **点击查看：原理与常见错误**</summary>
+<p>#### 为什么这样做？</p>
+<p>如果在发球准备阶段将后脚过度移动到前脚外侧（Pinpoint stance 的极端形式），会导致身体过早面向球网 [pTKMlIknblM @ 07:17]。一旦身体过早打开，就很难在击球瞬间完成内旋（Pronation），这会迫使你只能切削发球。</p>
+<p>#### 🚫 常见错误 (The Trap)</p>
+<ul>
+<li>  <strong>极端平台式/桑普拉斯站位</strong>：虽然桑普拉斯（Pete Sampras）使用极端关闭的平台式站位 [pTKMlIknblM @ 10:09]，但对于普通球员，这种站位会让大角度切削发球（Wide Slice）变得极其困难 [pTKMlIknblM @ 11:21]。</li>
+<li>  <strong>过度侧移</strong>：后脚绕得太远，导致击球时胸口完全正对球网，丧失了身体旋转带来的鞭打力量。</li>
+</ul>
+</details>
+<details><summary>🧠 **深度阅读：流派争议与进阶**</summary>
+<p>#### 流派之争：极端 vs 适度</p>
+<p>Jeff 建议采用“适度”的站位（Moderate Stance），即前脚稍微平行于底线，后脚适度向后，而不是像桑普拉斯那样极端关闭。这样可以兼顾上旋发球（Kick）和大角度切削（Slice）的需求，避免因站位限制而打不出某种球路 [pTKMlIknblM @ 12:01]。</p>
+</details>
+</section>
+<!-- Scrolly Video Section 3 -->
+<div class="sequence-trigger" id="sequence-3" style="height: 300vh; position: relative;">
+    <div class="sticky-wrapper" style="position: sticky; top: 0; height: 100vh; display: flex; justify-content: center; align-items: center; padding: 2rem;">
+        <div class="canvas-container" style="width: 100%; max-width: 600px; aspect-ratio: 9/16; max-height: 80vh; background: #000; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <video id="vid-3" src="kling_03.mp4" playsinline muted preload="auto" style="width: 100%; height: 100%; object-fit: cover;"></video>
+        </div>
+    </div>
+</div>
+
+<section class="tip-section"><h2>04. 抛球位置 (The Toss Location)</h2>
+<h3>🎾 核心指令：抛向头顶 (Toss Above the Head)</h3>
+<blockquote><strong>关键帧捕获</strong>：[08:09]</blockquote>
+<blockquote>*画面描述：Jeff 示范将球抛在惯用肩或头顶的正上方，而不是抛向持拍手一侧的远端。*</blockquote>
+<p><strong>立即练习</strong>：<strong>头顶抛球</strong> - 练习将球垂直抛起，使其下落时能砸中你的头（或左肩），而不是落在右侧空地上。</p>
+<details><summary>🔍 **点击查看：原理与常见错误**</summary>
+<p>#### 为什么这样做？</p>
+<p>为了产生上旋（Topspin），抛球位置必须在头顶或稍微偏左（右手球员）[pTKMlIknblM @ 08:36]。如果抛球太靠右（Slice toss location），手臂被迫向外伸展，这在生物力学上锁死了内旋的空间，只能打出侧旋球。</p>
+<p>#### 🚫 常见错误 (The Trap)</p>
+<ul>
+<li>  <strong>切削式抛球</strong>：习惯性地将球抛到身体右侧远端 [pTKMlIknblM @ 07:53]。这虽然容易把球发进界内，但永远无法练成真正的上旋发球。</li>
+</ul>
+</details>
+</section>
+<!-- Scrolly Video Section 4 -->
+<div class="sequence-trigger" id="sequence-4" style="height: 300vh; position: relative;">
+    <div class="sticky-wrapper" style="position: sticky; top: 0; height: 100vh; display: flex; justify-content: center; align-items: center; padding: 2rem;">
+        <div class="canvas-container" style="width: 100%; max-width: 600px; aspect-ratio: 9/16; max-height: 80vh; background: #000; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <video id="vid-4" src="kling_04.mp4" playsinline muted preload="auto" style="width: 100%; height: 100%; object-fit: cover;"></video>
+        </div>
+    </div>
+</div>
+
+<section class="tip-section"><h2>05. 侧向弯曲 (The Side Bend)</h2>
+<h3>🎾 核心指令：触球时侧弯 (Side Bend at Contact)</h3>
+<blockquote><strong>关键帧捕获</strong>：[09:16]</blockquote>
+<blockquote>*画面描述：击球瞬间，Jeff 的身体呈现显著的 "C" 型侧弯，肋骨区域向球的方向弯曲，而不是像鞠躬一样折叠腰部。*</blockquote>
+<p><strong>立即练习</strong>：<strong>侧弯触球</strong> - 模拟击球动作，刻意让右肩下沉靠近右髋，感受左侧身体的拉伸。</p>
+<details><summary>🔍 **点击查看：原理与常见错误**</summary>
+<p>#### 为什么这样做？</p>
+<p>侧向弯曲（Side Bend）能保持身体在击球瞬间仍处于侧对球网的状态 [pTKMlIknblM @ 09:29]。这不仅能维持击球结构，还能通过躯干的回正释放巨大的力量。</p>
+<p>#### 🚫 常见错误 (The Trap)</p>
+<ul>
+<li>  <strong>折腰 (Collapsing/Hinging)</strong>：击球时像鞠躬一样弯腰，屁股向后撅起 [pTKMlIknblM @ 09:19]。这会破坏动力链，导致发球点降低且力量分散。</li>
+</ul>
+</details>
+</section>
+<!-- Scrolly Video Section 5 -->
+<div class="sequence-trigger" id="sequence-5" style="height: 300vh; position: relative;">
+    <div class="sticky-wrapper" style="position: sticky; top: 0; height: 100vh; display: flex; justify-content: center; align-items: center; padding: 2rem;">
+        <div class="canvas-container" style="width: 100%; max-width: 600px; aspect-ratio: 9/16; max-height: 80vh; background: #000; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <video id="vid-5" src="kling_05.mp4" playsinline muted preload="auto" style="width: 100%; height: 100%; object-fit: cover;"></video>
+        </div>
+    </div>
+</div>
+
+<section class="tip-section"><h2>06. 后腿蓄力 (Loading the Back Leg)</h2>
+<h3>🎾 核心指令：锁定后脚 (Anchor the Back Foot)</h3>
+<blockquote><strong>关键帧捕获</strong>：[15:23]</blockquote>
+<blockquote>*画面描述：Jeff 在后脚后面放置了一个沙袋（Sandbag），在做发球动作时，强迫后脚不向后滑动或向前滑动，而是稳稳踩住地面蓄力。*</blockquote>
+<p><strong>立即练习</strong>：<strong>沙袋阻挡法</strong> - 在后脚跟后方放置障碍物（砖块或沙袋），练习发球时后脚不触碰障碍物，也不向前滑动。</p>
+<details><summary>🔍 **点击查看：原理与常见错误**</summary>
+<p>#### 为什么这样做？</p>
+<p>有效的发球需要充分利用后腿蹬地的力量。如果在抛球时后脚过早向前滑动（Slide up early），或者向后撤步，都会导致重心过早转移到前脚 [pTKMlIknblM @ 14:58]。这种过早的重心转移（Weight Shift）极其低效，浪费了腿部蹬地的爆发力。</p>
+<p>#### 🚫 常见错误 (The Trap)</p>
+<ul>
+<li>  <strong>过早并脚</strong>：许多初学者在抛球瞬间就急着把后脚拖上来，完全跳过了“后腿蓄力压缩”的环节。</li>
+</ul>
+</details>
+</section>
+<!-- Scrolly Video Section 6 -->
+<div class="sequence-trigger" id="sequence-6" style="height: 300vh; position: relative;">
+    <div class="sticky-wrapper" style="position: sticky; top: 0; height: 100vh; display: flex; justify-content: center; align-items: center; padding: 2rem;">
+        <div class="canvas-container" style="width: 100%; max-width: 600px; aspect-ratio: 9/16; max-height: 80vh; background: #000; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <video id="vid-6" src="kling_06.mp4" playsinline muted preload="auto" style="width: 100%; height: 100%; object-fit: cover;"></video>
+        </div>
+    </div>
+</div>
+
+<section class="tip-section"><h2>07. 骨盆中立 (The Neutral Pelvis/Tuck Tail)</h2>
+<h3>🎾 核心指令：卷尾骨 (Tuck the Tail)</h3>
+<blockquote><strong>关键帧捕获</strong>：[17:52]</blockquote>
+<blockquote>*画面描述：Jeff 示范屈膝下蹲时，刻意将骨盆向内卷（Tuck），使背部保持平直，而不是撅屁股。*</blockquote>
+<blockquote>💡 <strong>像...一样</strong>：想象骨盆是一个装满水的水桶。下蹲时，不要让水从前面泼出来（骨盆前倾），要保持桶口水平。</blockquote>
+<p><strong>立即练习</strong>：<strong>靠墙滑落</strong> - 背靠墙壁模拟发球下蹲，确保下背部贴紧墙壁，不要留出空隙。</p>
+<details><summary>🔍 **点击查看：原理与常见错误**</summary>
+<p>#### 为什么这样做？</p>
+<p>在网球发球的“奖杯姿势”下蹲阶段，必须保持骨盆中立（Neutral Pelvis）。如果在下蹲时撅屁股（S-Posture），会造成腰椎过度挤压，不仅容易导致下背部受伤，还会切断力量从腿部向上传导的路径 [pTKMlIknblM @ 16:49]。</p>
+<p>#### 🚫 常见错误 (The Trap)</p>
+<ul>
+<li>  <strong>健身房深蹲习惯</strong>：把健身房练深蹲时“屁股向后坐”的动作带入发球 [pTKMlIknblM @ 17:01]。发球的下蹲是垂直的（膝盖前顶），而不是向后的。</li>
+</ul>
+</details>
+</section>
+<!-- Scrolly Video Section 7 -->
+<div class="sequence-trigger" id="sequence-7" style="height: 300vh; position: relative;">
+    <div class="sticky-wrapper" style="position: sticky; top: 0; height: 100vh; display: flex; justify-content: center; align-items: center; padding: 2rem;">
+        <div class="canvas-container" style="width: 100%; max-width: 600px; aspect-ratio: 9/16; max-height: 80vh; background: #000; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <video id="vid-7" src="kling_07.mp4" playsinline muted preload="auto" style="width: 100%; height: 100%; object-fit: cover;"></video>
+        </div>
+    </div>
+</div>
+
+<section class="tip-section"><h2>08. 奖励技巧：三连跳 (Bonus: The Triple Hop)</h2>
+<h3>🎾 核心指令：落地三连跳 (Hop Three Times)</h3>
+<blockquote><strong>关键帧捕获</strong>：[18:48]</blockquote>
+<blockquote>*画面描述：发球落地后，单腿（左腿）保持平衡，连续轻轻跳跃三次，且身体保持直立不前倾。*</blockquote>
+<p><strong>立即练习</strong>：<strong>三连跳平衡</strong> - 发球落地后，强迫自己单腿站立并跳跃三次，不要倒向一边。</p>
+<details><summary>🔍 **点击查看：原理与常见错误**</summary>
+<p>#### 为什么这样做？</p>
+<p>这个练习强迫你在落地时保持完美的平衡和姿态（Posture）[pTKMlIknblM @ 18:33]。虽然击球瞬间可能会有侧弯，但落地时必须能够控制住身体，恢复直立。如果你落地后东倒西歪，说明你的动力链在空中已经失控。</p>
+</details>
+</section>
+<!-- Scrolly Video Section 8 -->
+<div class="sequence-trigger" id="sequence-8" style="height: 300vh; position: relative;">
+    <div class="sticky-wrapper" style="position: sticky; top: 0; height: 100vh; display: flex; justify-content: center; align-items: center; padding: 2rem;">
+        <div class="canvas-container" style="width: 100%; max-width: 600px; aspect-ratio: 9/16; max-height: 80vh; background: #000; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <video id="vid-8" src="kling_08.mp4" playsinline muted preload="auto" style="width: 100%; height: 100%; object-fit: cover;"></video>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    
+    <script>
+        // --- ELON MODE: CSS SPRITES ---
+        // Replacing Canvas with pure CSS manipulation.
+        // This relies on the browser's native compositor.
+        
+        const loader = document.getElementById('global-loader');
+        const loaderText = document.getElementById('loader-text');
+        const progressCircle = document.querySelector('.progress-ring__circle');
+        const contentContainer = document.getElementById('content-container');
+        
+        const sequences = [];
+        const totalSequences = 8;
+
+        // Init Data
+        for (let i = 1; i <= totalSequences; i++) {
+            // Create a Div replacement for the video element
+            const video = document.getElementById(`vid-${i}`);
+            const parent = video.parentElement;
+
+            // Create the Sprite Div
+            const div = document.createElement('div');
+            div.id = `sprite-${i}`;
+            div.style.width = '100%';
+            div.style.height = '100%';
+            div.style.backgroundRepeat = 'no-repeat';
+            div.style.backgroundPosition = '0 0';
+            // Placeholder color until loaded
+            div.style.backgroundColor = '#111';
+
+            // Store video reference for fallback
+            div.videoElement = video;
+
+            // Swap Video for Div
+            parent.replaceChild(div, video);
+
+            sequences.push({
+                id: i,
+                div: div,
+                container: document.getElementById(`sequence-${i}`),
+                meta: null,
+                loaded: false,
+                cols: 0,
+                rows: 0,
+                fw: 0,
+                fh: 0
+            });
+        }
+
+        const initApp = () => {
+            // Safety: Unlock after 5s regardless
+            setTimeout(() => {
+                console.log('Safety unlock triggered');
+                unlockApp();
+            }, 5000);
+
+            // Load Sprite 1 High Priority
+            loadSequence(sequences[0]).then(() => {
+                unlockApp();
+                // Load rest
+                sequences.slice(1).forEach(seq => loadSequence(seq).catch(() => {}));
+            }).catch(() => {
+                console.log('First sequence failed, unlocking anyway');
+                unlockApp();
+            });
+        };
+
+        const loadSequence = (seq) => {
+            return new Promise((resolve, reject) => {
+                const seqId = seq.id.toString().padStart(2, '0');
+                const metaUrl = `assets/sprites/sprite_${seqId}.json`;
+                const imgUrl = `assets/sprites/sprite_${seqId}.jpg`;
+
+                if(seq.id === 1) loaderText.innerText = "下载视觉纹理...";
+
+                // 1. Get Meta
+                fetch(metaUrl).then(r => r.json()).then(meta => {
+                    seq.meta = meta;
+                    seq.cols = meta.cols;
+                    seq.fw = meta.fw;
+                    seq.fh = meta.fh;
+                    
+                    // 2. Preload Image
+                    const img = new Image();
+                    img.src = imgUrl;
+                    img.onload = () => {
+                        // 3. Apply to Div
+                        // We need to calculate background-size relative to the container.
+                        // But wait, the container is responsive.
+                        // The sprite sheet is fixed pixel size (e.g. 2240px wide).
+                        // If we display one frame (320px) at 100% container width,
+                        // we need to scale the background-size accordingly.
+
+                        // Example: Container is 320px wide. Frame is 320px.
+                        // Sprite is 2240px (7 cols).
+                        // background-size width should be 700%.
+
+                        seq.div.style.backgroundImage = `url('${imgUrl}')`;
+
+                        // Initial sizing
+                        updateSpriteSize(seq);
+
+                        seq.loaded = true;
+                        if(seq.id === 1) updateRing(100);
+                        resolve();
+                    };
+                    img.onerror = (e) => {
+                        // Fallback: Use video if sprite fails to load
+                        console.warn(`Sprite ${seq.id} failed to load, using video fallback`);
+                        const video = seq.div.videoElement;
+                        if (video) {
+                            video.style.display = 'block';
+                            seq.div.parentElement.replaceChild(video, seq.div);
+                        }
+                        resolve(); // Still resolve to continue loading
+                    };
+                }).catch(reject);
+            });
+        };
+
+        const updateSpriteSize = (seq) => {
+            if (!seq.loaded) return;
+            
+            // Logic: The frame should cover the div.
+            // background-size: (cols * 100)% auto ?
+            // No, background-size is relative to the element box.
+            // If we want 1 frame to fill the box:
+            // The image width is (cols * frame_width).
+            // We want (frame_width) to equal (element_width).
+            // So total image width relative to element is (cols * 100)%.
+            
+            seq.div.style.backgroundSize = `${seq.cols * 100}% auto`;
+        }
+
+        const updateFrame = (seq, frameIndex) => {
+            if (!seq.loaded) return;
+            
+            const col = frameIndex % seq.cols;
+            const row = Math.floor(frameIndex / seq.cols);
+            
+            // Calculate percentage position
+            // 0% is left, 100% is right.
+            // If there are 7 cols, the positions are 0/6, 1/6, ... 6/6.
+            // Formula: (col / (cols - 1)) * 100%
+            
+            const xPercent = (col / (seq.cols - 1)) * 100;
+            const yPercent = (row / (seq.meta.rows - 1)) * 100; // Assuming rows > 1
+            
+            seq.div.style.backgroundPosition = `${xPercent}% ${yPercent}%`;
+        };
+
+        const updateRing = (percent) => {
+            const radius = progressCircle.r.baseVal.value;
+            const circumference = radius * 2 * Math.PI;
+            const offset = circumference - percent / 100 * circumference;
+            progressCircle.style.strokeDashoffset = offset;
+        }
+
+        const unlockApp = () => {
+            loader.style.opacity = 0;
+            setTimeout(() => {
+                loader.style.display = 'none';
+                contentContainer.style.opacity = 1;
+                // Force layout update
+                sequences.forEach(updateSpriteSize);
+            }, 500);
+        };
+
+        // Scroll Loop
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(handleScroll);
+                ticking = true;
+            }
+        });
+
+        const handleScroll = () => {
+            const windowHeight = window.innerHeight;
+            
+            sequences.forEach(seq => {
+                const rect = seq.container.getBoundingClientRect();
+                const containerHeight = seq.container.offsetHeight;
+                
+                if (rect.top < windowHeight * 1.5 && rect.bottom > -windowHeight * 0.5) {
+                    if (!seq.loaded) return;
+
+                    let scrollDistance = -rect.top;
+                    let maxScrollDistance = containerHeight - windowHeight;
+                    let progress = Math.max(0, Math.min(1, (scrollDistance / maxScrollDistance)));
+                    
+                    const maxFrame = seq.meta.count - 1;
+                    const frameIndex = Math.min(maxFrame, Math.floor(progress * maxFrame));
+                    
+                    updateFrame(seq, frameIndex);
+                }
+            });
+            ticking = false;
+        };
+
+        window.addEventListener('resize', () => {
+            sequences.forEach(updateSpriteSize);
+        });
+
+        initApp();
+    </script>
+</body>
+</html>
+    
